@@ -35,4 +35,13 @@ await update.message.reply_text(
 
 app = ApplicationBuilder().token(TOKEN).build()
 app.add_handler(MessageHandler(filters.TEXT & ~filters.COMMAND, handle_message))
-app.run_polling()
+import asyncio
+
+async def main():
+await app.initialize()
+await app.start()
+await app.bot.initialize()
+await asyncio.Event().wait()
+
+if __name__ == "__main__":
+asyncio.run(main())
